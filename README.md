@@ -1,6 +1,6 @@
 # AI 访问权 Bot（Telegram + Discord MVP）
 
-[![Deploy on Railway](https://railway.com/button.svg)](RAILWAY_TEMPLATE_PLACEHOLDER)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template?template=https://github.com/ELSKYS/ai-access-bot)
 
 面向宣传与内测的「AI 访问权」双端机器人骨架，基于 Python 异步架构，共享同一套权益、限额、记忆、模型分层、支付与绑定领域服务：
 
@@ -95,7 +95,7 @@ python3 -m venv .venv
 | `DISCORD_GUILD_IDS` | 空 | 可选，指定 Guild ID 加速斜杠命令同步 |
 | `PORT` | `8080` | HTTP 监听端口（Railway 会注入） |
 | `PUBLIC_REPO_URL` | 本仓库 URL | 落地页「查看源码」链接 |
-| `RAILWAY_TEMPLATE_URL` | 空 | 落地页 Deploy 按钮指向的一键部署链接 |
+| `RAILWAY_TEMPLATE_URL` | 一键链接 | 落地页 Deploy 按钮；默认 `https://railway.com/new/template?template=https://github.com/ELSKYS/ai-access-bot` |
 | `INVOICE_HMAC_SECRET` | 可自动生成 | Telegram Stars 发票 payload HMAC 密钥 |
 | `CODE_PEPPER` | 可自动生成 | 卡密与绑定码 HMAC-SHA256 pepper |
 | `TRIAL_DAYS` | `7` | 新平台身份免费体验天数 |
@@ -139,17 +139,23 @@ python3 -m venv .venv
 
 ## 一键部署（推荐）
 
-点击上方 **Deploy on Railway** 按钮（或打开 `RAILWAY_TEMPLATE_URL`），Railway 会复制本模板到你的工作区：
+点击上方 **Deploy on Railway** 按钮（或打开 `RAILWAY_TEMPLATE_URL`）：
 
-1. 自动创建应用服务 + PostgreSQL，并注入 `DATABASE_URL=${{Postgres.DATABASE_URL}}`。
-2. 按提示填写你自己的密钥（不会写入本仓库）：
+1. 用公开仓库 `ELSKYS/ai-access-bot` 在你的 Railway 工作区创建应用服务（Dockerfile 已就绪）。
+2. 添加 Railway PostgreSQL，并把应用的 `DATABASE_URL` 设为 `${{Postgres.DATABASE_URL}}`。
+3. 填写你自己的密钥（不要提交进仓库）：
    - `TELEGRAM_BOT_TOKEN` / `TELEGRAM_ADMIN_IDS`（可选）
    - `DISCORD_BOT_TOKEN` / `DISCORD_ADMIN_IDS`（可选）
    - `LLM_FREE_API_KEY`、`LLM_PAID_API_KEY`（以及可选的模型 ID / Stars 价格）
-3. `INVOICE_HMAC_SECRET` 与 `CODE_PEPPER` 建议在模板变量中由 Railway 生成；若缺失，进程启动时也会自动生成临时值（重启会变，正式环境请写入服务变量）。
-4. 部署完成后打开公网域名：落地页说明产品，`/health` 用于健康检查。未填 Bot Token 时网站仍会保活，对应 Bot 会跳过启动。
+4. `INVOICE_HMAC_SECRET` 与 `CODE_PEPPER` 建议写入服务变量（可用 `secret()` 生成）；若缺失，进程启动时也会自动生成临时值（重启会变）。
+5. 部署完成后打开公网域名：落地页说明产品，`/health` 用于健康检查。未填 Bot Token 时网站仍会保活，对应 Bot 会跳过启动。
 
-> 模板链接若仍显示占位符，说明尚未发布模板；可用下方「手动部署到 Railway」步骤。
+> **一键入口（当前）**：上方按钮打开 Railway，并用公开仓库 `https://github.com/ELSKYS/ai-access-bot` 作为模板源。
+>
+> **正式 Marketplace 模板**（自动带 Postgres + 变量表单）需要先把 Railway 账号的 GitHub App 授权到 `ELSKYS`，然后再执行 `railway templates create` / `railway templates publish`。
+>
+> 正式模板发布前，别人也可以：打开按钮 → 用本仓库创建服务 → 再添加 Postgres，并把 `DATABASE_URL` 设为 `${{Postgres.DATABASE_URL}}`，同时填写 Bot Token 与 LLM Key。
+
 
 ## Railway 手动部署要点
 

@@ -224,7 +224,7 @@ def load_settings(env: Mapping[str, str] | None = None) -> Settings:
         log_level=_get(src, "LOG_LEVEL", "INFO").upper(),
         port=_int(src, "PORT", 8080),
         public_repo_url=_get(src, "PUBLIC_REPO_URL", "https://github.com/ELSKYS/ai-access-bot"),
-        railway_template_url=_get(src, "RAILWAY_TEMPLATE_URL", ""),
+        railway_template_url=_get(src, "RAILWAY_TEMPLATE_URL", "https://railway.com/new/template?template=https://github.com/ELSKYS/ai-access-bot"),
         database_url=normalize_database_url(raw_db),
         auto_migrate=_bool(src, "AUTO_MIGRATE", False),
         timezone=_get(src, "TIMEZONE", "Asia/Shanghai"),
